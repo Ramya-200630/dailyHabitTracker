@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Habits for: {{ today }}</h2>
+
+<a href="/add" class="btn">+ Add New Habit</a>
+
+<table>
+    <tr>
+        <th>Habit</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for habit in habits %}
+    <tr>
+        <td>{{ habit["habit_name"] }}</td>
+        <td>{{ habit["status"] }}</td>
+        <td>
+            <a href="/complete/{{ habit['id'] }}" class="btn">Complete</a>
+            <a href="/update/{{ habit['id'] }}" class="btn">Edit</a>
+            <a href="/delete/{{ habit['id'] }}" class="btn delete">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if habits|length == 0 %}
+<p>No habits added for today.</p>
+{% endif %}
+
+{% endblock %}
